@@ -23,6 +23,9 @@ check-in and a local usage ledger.
 
 ## Install
 
+This release targets **DeepSeek Harness 0.3.0-rc.5** (`engines.dsh: ^0.3.0-rc.5`) and
+requires Node.js 24.22.3+ or 26.13.1+.
+
 ```bash
 pnpm install
 pnpm build      # bundles land in lib/

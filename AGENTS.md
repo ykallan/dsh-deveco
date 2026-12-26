@@ -65,6 +65,9 @@ src/client/*       浏览器侧：卡片、底部状态行、侧边栏页
 
 ## 硬约定
 
+- **DSH 版本对齐**：`engines.dsh` 为 `^0.3.0-rc.5`，`@deepseek-ai/dsh-*` 与
+  `@earendil-works/pi-ai` 对齐到当前宿主发行版使用的版本（`pnpm-workspace.yaml`
+  把 pi-ai 固定在 1.9.0）。升级 DSH 后重跑 typecheck → test → build → deploy。
 - **纯 ESM + 源码里相对导入带 `.ts` 后缀**（`import { x } from './config.ts'`）。tsdown 负责打包。
 - **客户端不能 import 宿主模块的运行时值**。类型可以（`import type`），纯常量请自己抄一份
   —— 一旦运行时 import 到 `web-status.ts`，`node:http` / `pi-ai` 就会被拖进浏览器包。

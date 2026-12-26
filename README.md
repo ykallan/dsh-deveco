@@ -28,6 +28,9 @@
 
 ## 安装
 
+本版兼容 **DeepSeek Harness 0.3.0-rc.5**（`engines.dsh: ^0.3.0-rc.5`），
+要求 Node.js 24.22.3+ 或 26.13.1+。
+
 插件是一个 DSH bundle。**构建产物 `lib/` 已随仓库提交**，所以本地目录、GitHub、npm 三种安装方式都**不需要**你自己构建。
 完整步骤见 [INSTALL.md](INSTALL.md)：
 

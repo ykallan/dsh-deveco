@@ -3,6 +3,9 @@
 这个插件是一个 **DSH bundle**：一个 npm 包 + 一份 `cordis.patch.yml`。它由 DSH 的
 插件管理器装进某个 profile，装完重启 DSH，就能在「设置 → 插件」里看到它。
 
+本版兼容 **DeepSeek Harness 0.3.0-rc.5**（`engines.dsh: ^0.3.0-rc.5`），
+要求 Node.js 24.22.3+ 或 26.13.1+。
+
 > **构建产物 `lib/` 已在仓库内提交**（`index.mjs`、`client/index.js` 等），所以三种安装方式都**不需要**先构建。
 > `package.json` 的入口是 `lib/index.mjs`；如果你改动了 `src/`，请用 `pnpm build` 重新生成 `lib/` 并一起提交。
 > 对一个没有 `lib/` 的提交安装，会得到「声明了 bundle 但入口不存在」的包 ——

@@ -35,8 +35,11 @@ const NO_COST = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } as const
 
 const REQUEST_IMAGE_BUDGETS = {
   maxRequestImageBytes: 20_971_520,
+  maxRequestImages: 50,
+  imageOffloadCountQuantum: 10,
+  requestImageBudgetCount: 20,
   requestImagePixelBudget: 4_194_304,
-  requestImageMaxBytes: 1_048_576,
+  maxImageBytes: 1_048_576,
 } as const
 
 /** 惰性的 pi-ai 凭证面：deveco 路由只靠 shim 的 secret 鉴权。 */
@@ -137,7 +140,7 @@ export function piModelFor(info: DevecoModelInfo, baseUrl: string): Model<Api> {
     cost: NO_COST,
     contextWindow: info.contextWindow > 0 ? info.contextWindow : 32_768,
     maxTokens: Math.min(declared, ceiling),
-  } as unknown as Model<Api>
+  } satisfies Model<Api>
 }
 
 export function createDevecoAdapter(options: DevecoAdapterOptions): DevecoAdapter {
@@ -168,7 +171,7 @@ export function createDevecoAdapter(options: DevecoAdapterOptions): DevecoAdapte
 
   const provider: Provider = { ...base, getModels: () => buildModels() }
 
-  const profileFields = {
+  const profile: ResolvedPiAiProviderProfile = {
     provider: DEVECO_PROVIDER,
     displayName: 'DevEco',
     streamIdleTimeoutMs: DEVECO_STREAM_IDLE_TIMEOUT_MS,
@@ -178,7 +181,6 @@ export function createDevecoAdapter(options: DevecoAdapterOptions): DevecoAdapte
     ...REQUEST_IMAGE_BUDGETS,
     piProvider: provider,
   }
-  const profile = profileFields as unknown as ResolvedPiAiProviderProfile
 
   let profiles = new Map<string, ResolvedPiAiProviderProfile>([[DEVECO_PROVIDER, profile]])
 

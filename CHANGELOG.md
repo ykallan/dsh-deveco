@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.4
+
+适配 DeepSeek Harness 0.3.0-rc.5。
+
+- **宿主兼容声明**：`engines.dsh` 声明为 `^0.3.0-rc.5`，Node 要求与 DSH 0.3 对齐
+  （`^24.22.3 || >=26.13.1`）；`@deepseek-ai/dsh-*` 与 `@earendil-works/pi-ai` 对齐到
+  0.3.0-rc.5 发行版使用的版本。
+- **客户端 React 19**：客户端依赖升级到 React 19；slot 类型改从各包的 `/client`
+  入口导入，接替已删除的 `dsh-client-ui-settings-plugins`，插件配置卡片改挂到
+  `dsh-client-ui-plugin-manager` 提供的 `plugins.bundle.config`。
+- **图片预算**：适配新版 `dsh-llm-pi-ai` 已解析 profile 新增的图片预算字段
+  （单请求图片数、卸载步长、每请求图片分配数、单图字节上限），并移除会绕过类型检查的断言。
+- **pnpm 11**：工作区配置把 `@earendil-works/pi-ai` 固定到 DSH 内置的 1.9.0，
+  并显式拒绝 `protobufjs` 的无副作用 postinstall 版本检查脚本。
+
 ## 0.1.3
 
 - **思考强度按模型给**：DeepSeek V4.1 Flash 显示 `Low / High / Max`，GLM-5.2 显示

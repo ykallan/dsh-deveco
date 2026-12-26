@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { piModelFor, thinkingFields } from '../src/adapter.ts'
+import { createDevecoAdapter, piModelFor, thinkingFields } from '../src/adapter.ts'
+import { DevecoCatalog } from '../src/catalog.ts'
+import type { ResolvedPiAiProviderProfile } from '@deepseek-ai/dsh-llm-pi-ai'
 import { DEVECO_OUTPUT_CEILING } from '../src/config.ts'
 import type { DevecoModelInfo } from '../src/catalog.ts'
+import type { DevecoShim } from '../src/shim.ts'
 
 /**
  * 这里的重点是 `maxTokens` —— 它是**单次输出**上限，pi-ai 在请求没带 max_tokens 时直接
@@ -110,5 +113,32 @@ describe('thinkingFields', () => {
   it('maps off to the disabling wire value when the model supports it', () => {
     expect(thinkingFields(['high', 'max'], 'none').thinkingLevelMap?.off).toBe('none')
     expect(thinkingFields(['high', 'max']).thinkingLevelMap?.off).toBeNull()
+  })
+})
+
+describe('createDevecoAdapter', () => {
+  it('fills the resolved image-budget fields required by DSH 0.3 pi-ai', () => {
+    const catalog = new DevecoCatalog()
+    catalog.set([info()])
+    const shim = {
+      baseUrl: () => 'http://127.0.0.1:1',
+      token: async () => 'shim-token',
+    } as unknown as DevecoShim
+
+    const { adapter } = createDevecoAdapter({ shim, catalog })
+    const snapshot = (adapter as unknown as {
+      current(): { profiles: ReadonlyMap<string, ResolvedPiAiProviderProfile> }
+    }).current()
+    const profile = snapshot.profiles.get('deveco')
+
+    expect(profile).toMatchObject({
+      maxRequestImageBytes: 20_971_520,
+      maxRequestImages: 50,
+      imageOffloadCountQuantum: 10,
+      requestImageBudgetCount: 20,
+      requestImagePixelBudget: 4_194_304,
+      maxImageBytes: 1_048_576,
+    })
+    expect(profile?.piProvider).toBeDefined()
   })
 })

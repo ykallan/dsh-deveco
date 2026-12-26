@@ -18,11 +18,14 @@
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-plugins/client'
+import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-slots'
+import type {} from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { DevecoDock } from './DevecoDock.tsx'
 import { DevecoPanelIcon, DevecoPanelPage } from './DevecoPanel.tsx'
 import { DevecoPluginCard, type DevecoPluginCardInjected } from './DevecoPluginCard.tsx'
@@ -43,19 +46,11 @@ const NAMESPACE = 'settings.deveco'
 /** 侧边栏图标与 `main` 面板共用的 key。 */
 const PANEL_ID = 'dsh-deveco'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     // 声明的是**键的联合**（`LocaleDictOf` 用它构造 `Record<union, string>`），
     // 所以这里传 `keyof`，不能直接传接口本身。
     'settings.deveco': keyof DevecoSettingsKey
-  }
-
-  interface SlotMap {
-    /** bundle 详情页里的配置卡片（rc.2 起），key = 包名。 */
-    'plugins.bundle.config': { kind: 'keyed'; scope: 'root'; owner: { children?: never } }
-    'sidebar.panellist': { kind: 'list'; scope: 'root'; owner: { size: number; active: boolean } }
-    main: { kind: 'keyed'; scope: 'root'; owner: { children?: never } }
-    'settings.section': { kind: 'list'; scope: 'root' }
   }
 }
 

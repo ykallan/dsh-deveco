@@ -13,8 +13,8 @@
  *
  *   客户端侧（src/client/*.tsx 卡片 UI）：
  *     靠 `@deepseek-ai/dsh-client-hmr`。它 stat 轮询插件声明的客户端产物
- *     （lib/client/index.js），mtime/大小一变就通过 /plugins/events 通知浏览器
- *     重新执行 bundle —— 不用刷新页面，也不用重启 DSH。
+ *     （lib/client/index.js），mtime/大小一变就通过 pluginEvents/follow Remote 流
+ *     通知浏览器重新执行 bundle —— 不用刷新页面，也不用重启 DSH。
  *
  * 仍然需要重启 DSH 的情况：改 package.json 的 dsh.* 清单、新增/删除插件条目、
  * 换包版本。改这些时本脚本会照常部署，但宿主只在重启时重新读取。

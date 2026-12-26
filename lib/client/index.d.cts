@@ -106,38 +106,9 @@ interface DevecoSettingsKey {
   dockCheckin: string;
   dockNone: string;
 }
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'settings.deveco': keyof DevecoSettingsKey;
-  }
-  interface SlotMap {
-    /** bundle 详情页里的配置卡片（rc.2 起），key = 包名。 */
-    'plugins.bundle.config': {
-      kind: 'keyed';
-      scope: 'root';
-      owner: {
-        children?: never;
-      };
-    };
-    'sidebar.panellist': {
-      kind: 'list';
-      scope: 'root';
-      owner: {
-        size: number;
-        active: boolean;
-      };
-    };
-    main: {
-      kind: 'keyed';
-      scope: 'root';
-      owner: {
-        children?: never;
-      };
-    };
-    'settings.section': {
-      kind: 'list';
-      scope: 'root';
-    };
   }
 }
 declare const name = "dsh-deveco-client";
